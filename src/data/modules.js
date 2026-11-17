@@ -20,6 +20,7 @@
 //   осы файл — тек диссертация платформасының баптаулары: id, ready, competencies, badge.
 // =====================================================================
 
+import caseStudy from '../../content/stations/02-case-study.json';
 import gamification from '../../content/stations/04-gamification.json';
 
 export const courseModules = [
@@ -33,11 +34,10 @@ export const courseModules = [
     badge: { key: 'm1', name: 'Жоба жетекшісі' },
   },
   {
+    // Мазмұны: content/stations/02-case-study.json
+    ...caseStudy,
     id: 2,
-    ready: false,
-    method: 'Кейс-стади',
-    title: 'Модуль 2: Кейс-стади',
-    desc: 'Тарихи дилемма мен нақты жағдаят арқылы сыни ойлауды дамыту',
+    ready: true,
     competencies: ['critical', 'comm'],
     badge: { key: 'm2', name: 'Кейс шешуші' },
   },
