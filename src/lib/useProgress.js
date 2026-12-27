@@ -62,8 +62,10 @@ export function useProgress() {
   }, [load]);
 
   const allModulesDone = courseModules.every((m) => state.completedModules.includes(m.id));
-  // Кезекте тұрған модуль: аяқталмағандардың біріншісі (дайын болмаса — «дайындалуда»)
-  const nextModule = courseModules.find((m) => !state.completedModules.includes(m.id)) ?? null;
+  // Кезекте тұрған модуль: ДАЙЫН модульдердің ішіндегі аяқталмаған біріншісі.
+  // «Дайындалуда» тұрған станция кезекті бөгемейді (әйтпесе 1-станция жазылмай тұрып ешкім 2-ге өте алмайды).
+  // Шығыс диагностика (allModulesDone) бұрынғыдай барлық 5 станцияны талап етеді.
+  const nextModule = courseModules.find((m) => m.ready && !state.completedModules.includes(m.id)) ?? null;
 
   // Эксперимент тобы: pre → модульдер → post.
   // Бақылау тобы: pre → (күту) → зерттеуші ашқанда post → содан кейін ғана модульдер.
